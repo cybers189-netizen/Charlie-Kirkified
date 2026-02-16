@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charlie Kirk Memorabilia</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#d4af37;
+    font-family:Arial, sans-serif;
+    text-align:center;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 20px;
+    background:#111;
+    position:relative;
+    z-index:1000;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.hamburger{
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* SIDE MENU */
+.menu{
+    position:fixed;
+    top:0;
+    right:-260px;
+    width:250px;
+    height:100%;
+    background:#111;
+    display:flex;
+    flex-direction:column;
+    padding-top:60px;
+    transition:0.3s;
+    z-index:1001;
+    overflow-y:auto;
+}
+
+.menu.active{
+    right:0;
+}
+
+.menu a{
+    color:#d4af37;
+    text-decoration:none;
+    padding:15px;
+    border-bottom:1px solid #222;
+}
+
+.menu a:hover{
+    background:#222;
+}
+
+/* Image inside menu */
+.menu img{
+    width:90%;
+    margin:20px auto;
+    border-radius:12px;
+    display:block;
+    box-shadow:0 0 15px rgba(212,175,55,0.4);
+}
+
+/* CLOSE BUTTON */
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* OVERLAY */
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    z-index:1000;
+}
+
+.overlay.active{
+    display:block;
+}
+
+/* Gallery */
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+}
+
+.gallery img{
+    width:250px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(212,175,55,0.4);
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* Video */
+.video-section{
+    margin-top:40px;
+    padding-bottom:50px;
+}
+
+iframe{
+    width:90%;
+    max-width:800px;
+    height:450px;
+    border-radius:15px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">CK Archive</div>
+    <div class="hamburger" onclick="openMenu()">☰</div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<!-- SIDE MENU -->
+<div class="menu" id="menu">
+    <div class="close-btn" onclick="closeMenu()">✖</div>
+
+    <!-- IMAGE INSIDE MENU -->
+    <img src="https://i.postimg.cc/qBs3QS8c/1771232405485.jpg">
+
+    <a href="#">Home</a>
+    <a href="#">Gallery</a>
+    <a href="#">Video</a>
+    <a href="#">About</a>
+</div>
+
+<header>
+    <h1>Charlie Kirk Memorabilia</h1>
+    <p>Collector Archive</p>
+</header>
+
+<div class="gallery">
+    <img src="https://i.postimg.cc/nL8gHyNx/Messenger-creation-AFDA5AA4-FA55-4D13-8FCC-EE3C8716B576.jpg">
+    <img src="https://i.postimg.cc/TYJJyZyP/images-(5).jpg">
+    <img src="https://i.postimg.cc/qBX3Q2pZ/images_(10).jpg">
+    <img src="https://i.postimg.cc/MpXfW4Vf/images_(11).jpg">
+</div>
+
+<div class="video-section">
+    <h2>Featured Video</h2>
+    <iframe src="https://streamable.com/e/hdap1q"
+    frameborder="0"
+    allowfullscreen></iframe>
+</div>
+
+<script>
+function openMenu(){
+    document.getElementById("menu").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+}
+
+function closeMenu(){
+    document.getElementById("menu").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
